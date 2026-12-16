@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="r-1">
+
+<h4> Enter your D.O.B: <input type="date"  id="fname" placeholder="Enter Your dob"></h4>
+
+
+    
+
+
+<h4> Enter your Age: <input type="text" id="aname" placeholder="Enter Your age"></h4>
+
+<button onclick="myfunction()" >Submit</button><button onclick="myfuncclear()">clear</button>
+<p id="lq" class="l-1"></p>
+
+</div>
+
+
+</body>
+</html>
+
+
+<script>
+
+function myfunction()
+{
+ let x = document.getElementById("fname").value;
+    let birthDate = new Date(x);
+    let today = new Date();
+
+    let age = today.getFullYear() - birthDate.getFullYear();
+
+    let month = today.getMonth() - birthDate.getMonth();
+
+    if (month < 0 || (month === 0 && today.getDate() < birthDate.getDate())) {
+        age--;
+    }
+
+    document.getElementById("aname").value = age;
+    
+ if (document.getElementById("fname").value === "") {
+    document.getElementById("lq").innerHTML = "Please enter your DOB!";
+}
+else {
+    document.getElementById("aname").value = age;
+    document.getElementById("lq").innerHTML = "Submit Successfully!";
+}
+
+}
+
+
+function  myfuncclear(){
+ document.getElementById("fname").value = "";
+ document.getElementById("aname").value = "";
+  document.getElementById("lq").innerHTML = "";
+}
+
+
+</script>
